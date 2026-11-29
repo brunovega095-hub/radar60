@@ -839,6 +839,48 @@ section.alt .ethic div { background: var(--bg); }
 .ethic p { font-size: 0.95rem; color: var(--muted); }
 @media (max-width: 820px) { .ethic { grid-template-columns: 1fr; } }
 
+
+.status { font-size: 0.92rem; color: var(--muted); }
+.status[data-tipo="aviso"] { color: var(--warn); }
+.status[data-tipo="error"] { color: var(--crit); }
+.report { margin-top: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.report-head { grid-column: 1 / -1; display: grid; gap: 6px; }
+.report-head p:not(.eyebrow) { color: var(--muted); font-size: 0.95rem; }
+.field { display: grid; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
+.field.full { grid-column: 1 / -1; }
+.lbl { font-weight: 600; font-size: 0.92rem; padding: 0; }
+input:not([type]), input[type="text"], select, textarea { font: inherit; font-size: 0.98rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.97rem; }
+.loc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.loc .mono { font-size: 0.88rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.msg { font-size: 0.92rem; color: var(--teal); }
+@media (max-width: 640px) { .report { grid-template-columns: 1fr; } }
+.comment-form { display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.comments { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.comments li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-wrap: anywhere; }
+.comments li p { font-size: 0.97rem; }
+.comments .meta { font-size: 0.8rem; color: var(--muted); }
+.comments .empty { color: var(--muted); font-size: 0.92rem; }
+.comments.small li { padding: 8px 10px; background: var(--bg); }
+.comments.small li p { font-size: 0.9rem; }
+.mini { display: grid; gap: 8px; margin-top: 10px; }
+.mini .btn { justify-self: start; padding: 6px 14px; }
+.mt { margin-top: 12px; }
+.reclamo { margin-top: 10px; font-size: 0.88rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ficha { max-height: 560px; overflow-y: auto; }
+.contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.contact { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.contact p:not(.eyebrow) { font-size: 0.95rem; color: var(--muted); }
+.contact dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 4px 0 0; align-items: center; }
+.contact dt { color: var(--muted); font-size: 0.88rem; }
+.contact dd { margin: 0; overflow-wrap: anywhere; }
+.copy { font: 600 0.75rem var(--f-body); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 2px 8px; cursor: pointer; margin-left: 4px; }
+.links { display: grid; gap: 4px; font-size: 0.95rem; }
+@media (max-width: 900px) { .contacts { grid-template-columns: 1fr; } }
 footer { padding-block: 40px; font-size: 0.9rem; color: var(--muted); }
 footer .wrap { display: grid; gap: 14px; }
 footer strong { color: var(--ink); }
@@ -851,10 +893,9 @@ footer strong { color: var(--ink); }
     <a class="brand" href="#inicio"><span class="brand-dot" aria-hidden="true"></span>RADAR 60</a>
     <ul>
       <li><a href="#problema">El problema</a></li>
-      <li><a href="#como-funciona">Cómo funciona</a></li>
-      <li><a href="#mapa">Mapa</a></li>
-      <li><a href="#cronograma">Cronograma</a></li>
-      <li><a href="#stand">Stand</a></li>
+            <li><a href="#mapa">Mapa</a></li>
+            <li><a href="#comunidad">Comentarios</a></li>
+      <li><a href="#reclamos">Reclamos</a></li>
     </ul>
   </div>
 </nav>
@@ -866,8 +907,8 @@ footer strong { color: var(--ink); }
       <h1>¿Dónde está la basura que <em>nadie registra</em>?</h1>
       <p class="lead">RADAR 60 es la Red de Alerta y Datos Ambientales de nuestra escuela. Los estudiantes relevan los micro basurales de su entorno, los envían por una red que ellos mismos construyen y los convierten en un mapa, en datos y en conocimiento propio.</p>
       <div class="hero-cta">
-        <a class="btn primary" href="#mapa">Ver el mapa de ejemplo</a>
-        <a class="btn" href="#como-funciona">Cómo funciona</a>
+        <a class="btn primary" href="#form-reporte">Reportar un micro basural</a>
+        <a class="btn" href="#mapa">Ver el mapa</a>
       </div>
     </div>
     <div>
@@ -926,13 +967,13 @@ footer strong { color: var(--ink); }
 <section class="band alt" id="mapa">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Prototipo</p>
+      <p class="eyebrow">Mapa colaborativo</p>
       <h2>El mapa vivo</h2>
-      <p>Así se verá el mapa que construyen los estudiantes. Tocá un punto para ver su ficha técnica o simulá un reporte para ver cómo llega un dato nuevo.</p>
-      <span class="demo-note">Datos de ejemplo, ficticios: el relevamiento real comienza en agosto de 2027.</span>
+      <p>Cada punto es un micro basural reportado por la comunidad del Colegio N° 60. Tocá un punto para ver su ficha y dejar un comentario, o cargá un sitio nuevo con el formulario.</p>
+      <p class="status" id="estado" role="status">Cargando reportes…</p>
     </div>
     <div class="map-shell">
-      <div id="map" role="region" aria-label="Mapa de ejemplo de micro basurales en San Pedro de Jujuy"></div>
+      <div id="map" role="region" aria-label="Mapa de micro basurales reportados en San Pedro de Jujuy"></div>
       <aside class="panel" aria-label="Datos del mapa">
         <div>
           <p class="eyebrow">Filtrar por tipo de residuo</p>
@@ -941,21 +982,86 @@ footer strong { color: var(--ink); }
         <div class="stats">
           <div class="stat"><b id="s-total">0</b><span>sitios visibles</span></div>
           <div class="stat"><b id="s-quema">0%</b><span>con señales de quema</span></div>
-          <div class="stat"><b id="s-persist">0%</b><span>siguen en la 2.ª ronda</span></div>
+          <div class="stat"><b id="s-com">0</b><span>comentarios</span></div>
         </div>
-        <div class="legend" aria-label="Estado en la segunda ronda">
-          <span><i style="background:var(--warn)"></i>Persiste</span>
-          <span><i style="background:var(--crit)"></i>Creció</span>
-          <span><i style="background:var(--good)"></i>Desapareció</span>
-          <span><i style="background:var(--accent)"></i>Reporte nuevo</span>
+        <div class="legend" aria-label="Tamaño estimado">
+          <span><i style="background:var(--teal)"></i>Pequeño</span>
+          <span><i style="background:var(--warn)"></i>Mediano</span>
+          <span><i style="background:var(--crit)"></i>Grande</span>
+          <span><i style="background:var(--accent)"></i>Ubicación elegida</span>
         </div>
-        <div class="ficha" id="ficha" aria-live="polite"><p class="eyebrow">Ficha técnica</p><p>Elegí un punto del mapa.</p></div>
-        <div class="sim">
-          <button class="btn primary" id="sim-btn" type="button">Simular un reporte</button>
-          <p>Después de tocar el botón, hacé clic en el mapa donde está el sitio.</p>
-          <div class="log" id="log" aria-live="polite">Esperando un reporte…</div>
-        </div>
+        <div class="ficha" id="ficha" aria-live="polite"><p class="eyebrow">Ficha técnica</p><p>Elegí un punto del mapa para ver su ficha y sus comentarios.</p></div>
       </aside>
+    </div>
+
+    <form class="report" id="form-reporte" novalidate>
+      <div class="report-head">
+        <p class="eyebrow">Nuevo reporte</p>
+        <h3>Reportar un micro basural</h3>
+        <p>Primero marcá el lugar: hacé clic en el mapa o usá tu ubicación. Registrá el sitio, no a las personas: no escribas nombres, domicilios ni patentes.</p>
+      </div>
+      <div class="field full">
+        <span class="lbl">Ubicación</span>
+        <div class="loc">
+          <button class="btn" type="button" id="btn-ubicacion">Usar mi ubicación</button>
+          <span class="mono" id="coords">Sin ubicación: hacé clic en el mapa</span>
+        </div>
+      </div>
+      <label class="field" for="f-lugar"><span class="lbl">Tipo de lugar</span>
+        <select id="f-lugar" required>
+          <option>Baldío</option><option>Esquina</option><option>Banquina</option><option>Canal</option><option>Plaza o espacio verde</option><option>Otro</option>
+        </select>
+      </label>
+      <label class="field" for="f-tamano"><span class="lbl">Tamaño estimado</span>
+        <select id="f-tamano">
+          <option>Pequeño (&lt;1 m²)</option><option>Mediano (1–10 m²)</option><option>Grande (&gt;10 m²)</option>
+        </select>
+      </label>
+      <fieldset class="field full">
+        <legend class="lbl">Residuo predominante (podés marcar varios)</legend>
+        <div class="checks" id="f-residuos">
+          <label><input type="checkbox" id="r-dom" value="Domiciliario"> Domiciliario</label>
+          <label><input type="checkbox" id="r-pla" value="Plásticos"> Plásticos</label>
+          <label><input type="checkbox" id="r-poda" value="Poda"> Poda</label>
+          <label><input type="checkbox" id="r-esc" value="Escombros"> Escombros</label>
+          <label><input type="checkbox" id="r-otro" value="Otro"> Otro</label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="lbl">¿Hay señales de quema?</legend>
+        <div class="checks">
+          <label><input type="radio" name="quema" id="q-no" value="no" checked> No</label>
+          <label><input type="radio" name="quema" id="q-si" value="si"> Sí</label>
+        </div>
+      </fieldset>
+      <label class="field" for="f-autor"><span class="lbl">Nombre o curso (opcional)</span>
+        <input id="f-autor" maxlength="40" placeholder="Ej.: 4.º año, equipo 3">
+      </label>
+      <label class="field full" for="f-obs"><span class="lbl">Observaciones (opcional)</span>
+        <textarea id="f-obs" maxlength="300" rows="3" placeholder="Ej.: junto a un desagüe pluvial, olor fuerte"></textarea>
+      </label>
+      <div class="field full actions">
+        <button class="btn primary" type="submit" id="btn-enviar">Enviar reporte</button>
+        <p class="msg" id="msg-reporte" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="comunidad">
+  <div class="wrap two">
+    <div class="sec-head">
+      <p class="eyebrow">Comunidad</p>
+      <h2>Comentarios</h2>
+      <p>Ideas, preguntas y propuestas sobre el proyecto y sobre cómo cuidar nuestro entorno. Los comentarios se publican al instante: escribí con respeto y sin datos personales.</p>
+    </div>
+    <div class="stack">
+      <form class="comment-form" id="form-general" novalidate>
+        <label class="field" for="g-autor"><span class="lbl">Nombre o curso (opcional)</span><input id="g-autor" maxlength="40"></label>
+        <label class="field" for="g-texto"><span class="lbl">Comentario</span><textarea id="g-texto" maxlength="400" rows="3" required></textarea></label>
+        <div class="actions"><button class="btn primary" type="submit">Publicar comentario</button><p class="msg" id="msg-general" role="status"></p></div>
+      </form>
+      <ul class="comments" id="lista-general"><li class="empty">Todavía no hay comentarios.</li></ul>
     </div>
   </div>
 </section>
@@ -997,10 +1103,57 @@ footer strong { color: var(--ink); }
       <h2>Señalamos problemas, no personas</h2>
     </div>
     <div class="ethic">
-      <div><h3>Sin rostros ni domicilios</h3><p>El mapa no muestra personas, patentes ni casas particulares. Las encuestas son anónimas, según la Ley N° 25.326.</p></div>
+      <div><h3>Sin rostros ni domicilios</h3><p>Los reportes registran lugares, nunca personas, patentes ni casas particulares. Las encuestas son anónimas, según la Ley N° 25.326.</p></div>
       <div><h3>Campo seguro</h3><p>Siempre acompañados por un docente, sin tocar residuos y sin entrar a propiedades privadas.</p></div>
       <div><h3>Conocimiento de la escuela</h3><p>La red, el mapa y el Atlas quedan en la institución para que cada nueva cohorte los actualice.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="band alt" id="reclamos">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Canales oficiales</p>
+      <h2>¿Querés hacer un reclamo?</h2>
+      <p>RADAR 60 es un proyecto de investigación de la escuela: no envía datos a ningún organismo. Si un micro basural te afecta, cualquier vecino puede hacer su propio reclamo por los canales oficiales. Describí el lugar, no a las personas.</p>
+    </div>
+    <div class="contacts">
+      <article class="contact">
+        <p class="eyebrow">Municipalidad de San Pedro de Jujuy</p>
+        <h3>Reclamos y denuncias</h3>
+        <p>La Secretaría de Obras, Servicios Públicos y Medio Ambiente atiende los temas de residuos e higiene urbana.</p>
+        <dl>
+          <dt>Teléfono</dt><dd><span class="mono">03888 426400</span> <button class="copy" type="button" data-copy="03888426400">Copiar</button></dd>
+          <dt>Correo</dt><dd><span class="mono">info@sanpedrodejujuy.gob.ar</span> <button class="copy" type="button" data-copy="info@sanpedrodejujuy.gob.ar">Copiar</button></dd>
+        </dl>
+        <div class="links">
+          <a href="https://sanpedrodejujuy.gob.ar/?page_id=25471" target="_blank" rel="noopener">Formulario de denuncias y reclamos</a>
+          <a href="https://103digital.sanpedrodejujuy.gob.ar" target="_blank" rel="noopener">103 Digital: reclamos con seguimiento</a>
+          <a href="https://sanpedrodejujuy.gob.ar/" target="_blank" rel="noopener">Sitio oficial</a>
+        </div>
+      </article>
+      <article class="contact">
+        <p class="eyebrow">Gobierno de Jujuy</p>
+        <h3>Ministerio de Ambiente y Cambio Climático</h3>
+        <p>Recibe reportes de arrojo de residuos y delitos ambientales. Solo por WhatsApp.</p>
+        <dl>
+          <dt>WhatsApp</dt><dd><span class="mono">388 608-0263</span> <button class="copy" type="button" data-copy="3886080263">Copiar</button></dd>
+        </dl>
+        <div class="links">
+          <a href="https://wa.me/543886080263" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        </div>
+      </article>
+      <article class="contact">
+        <p class="eyebrow">Emergencias</p>
+        <h3>Quema activa o riesgo inmediato</h3>
+        <p>Si el basural se está quemando o hay peligro para las personas, no te acerques y llamá al servicio de emergencias.</p>
+        <dl>
+          <dt>Emergencias</dt><dd><span class="mono">911</span></dd>
+          <dt>Línea municipal</dt><dd><span class="mono">103</span></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="source">El marco legal es la Ley General de Ambiente de Jujuy N° 5.063: su artículo 134 prohíbe arrojar residuos en la vía pública, banquinas, ríos, arroyos y espacios verdes. Contactos tomados del <a href="https://sanpedrodejujuy.gob.ar/" target="_blank" rel="noopener">sitio de la Municipalidad</a> y de <a href="https://ellibertario.com/2026/07/21/ambiente-delitos-ambientales-en-jujuy-crece-el-compromiso-ciudadano-y-ya-se-recibieron-30-reportes/" target="_blank" rel="noopener">El Libertario (21/07/2026)</a>; revisados en noviembre de 2026. El sitio municipal no informa delegaciones por barrio.</p>
   </div>
 </section>
 
@@ -1008,13 +1161,16 @@ footer strong { color: var(--ink); }
   <div class="wrap">
     <p><strong>RADAR 60</strong> · Proyecto del área de Informática · Colegio Secundario N° 60, San Pedro de Jujuy.</p>
     <p>Docente responsable: Prof. Vega, Bruno Gabriel. Elaborado para la unidad curricular Proyectos Educativos con TIC, Profesorado de Educación Secundaria en TIC, IES N° 9 "Juana Azurduy".</p>
-    <p>Prototipo del sitio del proyecto. Los puntos del mapa son ejemplos ficticios. Mapa base © colaboradores de OpenStreetMap.</p>
+    <p>Los reportes y comentarios son cargados por la comunidad y se revisan periódicamente. Mapa base © colaboradores de OpenStreetMap.</p>
   </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (function () {
+  // URL del servicio de datos (Google Apps Script publicado como aplicación web)
+  var API_URL = 'https://script.google.com/macros/s/AKfycbw_MTS5CAdoHcCOPvxvjEULL3MSG5JHvNKFidPZ4VQBSWXhl81EgQv-bUFt7QG217Gy/exec';
+
   // ---------- Radar ----------
   var cv = document.getElementById('radar');
   var ctx = cv.getContext('2d');
@@ -1029,98 +1185,117 @@ footer strong { color: var(--ink); }
     ctx.strokeStyle = line; ctx.lineWidth = 2;
     for (var i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(c, c, r * i / 4, 0, Math.PI * 2); ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(c - r, c); ctx.lineTo(c + r, c); ctx.moveTo(c, c - r); ctx.lineTo(c, c + r); ctx.stroke();
-    var grad = ctx.createConicGradient ? ctx.createConicGradient(angle - 0.9, c, c) : null;
-    if (grad) {
-      grad.addColorStop(0, 'rgba(0,0,0,0)');
-      grad.addColorStop(0.14, teal + '55');
-      grad.addColorStop(0.145, 'rgba(0,0,0,0)');
+    if (ctx.createConicGradient) {
+      var grad = ctx.createConicGradient(angle - 0.9, c, c);
+      grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(0.14, teal + '55'); grad.addColorStop(0.145, 'rgba(0,0,0,0)');
       ctx.fillStyle = grad; ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, 0, Math.PI * 2); ctx.fill();
     }
     ctx.strokeStyle = teal; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(c + Math.cos(angle) * r, c + Math.sin(angle) * r); ctx.stroke();
     blips.forEach(function (b) {
       var a = b[1], d = ((angle - a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-      var alpha = reduce ? 1 : Math.max(0.25, 1 - d / 3.2);
-      ctx.globalAlpha = alpha; ctx.fillStyle = accent;
+      ctx.globalAlpha = reduce ? 1 : Math.max(0.25, 1 - d / 3.2); ctx.fillStyle = accent;
       ctx.beginPath(); ctx.arc(c + Math.cos(a) * r * b[0], c + Math.sin(a) * r * b[0], 11, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     });
   }
   if (reduce) { drawRadar(5.9); }
   else {
-    var start = null;
-    (function loop(ts) { if (!start) start = ts; drawRadar(((ts - start) / 1000) * 1.1 % (Math.PI * 2)); requestAnimationFrame(loop); })(performance.now());
+    var t0 = null;
+    (function loop(ts) { if (!t0) t0 = ts; drawRadar(((ts - t0) / 1000) * 1.1 % (Math.PI * 2)); requestAnimationFrame(loop); })(performance.now());
   }
 
-  // ---------- Datos de ejemplo (ficticios) ----------
+  // ---------- Utilidades ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fecha(v) { var d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+  var estadoEl = document.getElementById('estado');
+  function setEstado(t, tipo) { estadoEl.textContent = t; estadoEl.dataset.tipo = tipo || ''; }
+
+  // ---------- Estado ----------
   var C = [-24.2311, -64.8669];
-  var sitios = [
-    { id: 'R60-E1-001', d: [0.004, -0.006], lugar: 'Baldío', res: ['Domiciliario', 'Plásticos'], tam: 'Mediano (1–10 m²)', quema: true, r2: 'persiste', sector: 1 },
-    { id: 'R60-E1-002', d: [0.007, -0.002], lugar: 'Esquina', res: ['Domiciliario'], tam: 'Pequeño (<1 m²)', quema: false, r2: 'desaparecio', sector: 1 },
-    { id: 'R60-E2-001', d: [-0.003, -0.009], lugar: 'Canal', res: ['Plásticos', 'Domiciliario'], tam: 'Grande (>10 m²)', quema: false, r2: 'crecio', sector: 2 },
-    { id: 'R60-E2-002', d: [-0.006, -0.011], lugar: 'Banquina', res: ['Escombros'], tam: 'Mediano (1–10 m²)', quema: false, r2: 'persiste', sector: 2 },
-    { id: 'R60-E3-001', d: [0.009, 0.005], lugar: 'Baldío', res: ['Poda', 'Domiciliario'], tam: 'Grande (>10 m²)', quema: true, r2: 'persiste', sector: 3 },
-    { id: 'R60-E3-002', d: [0.011, 0.009], lugar: 'Esquina', res: ['Domiciliario'], tam: 'Pequeño (<1 m²)', quema: false, r2: 'persiste', sector: 3 },
-    { id: 'R60-E4-001', d: [-0.008, 0.004], lugar: 'Baldío', res: ['Escombros', 'Poda'], tam: 'Grande (>10 m²)', quema: true, r2: 'crecio', sector: 4 },
-    { id: 'R60-E4-002', d: [-0.011, 0.007], lugar: 'Banquina', res: ['Plásticos'], tam: 'Pequeño (<1 m²)', quema: false, r2: 'desaparecio', sector: 4 },
-    { id: 'R60-E5-001', d: [0.002, 0.012], lugar: 'Canal', res: ['Plásticos', 'Domiciliario'], tam: 'Mediano (1–10 m²)', quema: false, r2: 'persiste', sector: 5 },
-    { id: 'R60-E5-002', d: [-0.002, 0.015], lugar: 'Baldío', res: ['Poda'], tam: 'Mediano (1–10 m²)', quema: true, r2: 'desaparecio', sector: 5 },
-    { id: 'R60-E6-001', d: [0.013, -0.009], lugar: 'Esquina', res: ['Domiciliario', 'Plásticos'], tam: 'Pequeño (<1 m²)', quema: false, r2: 'crecio', sector: 6 },
-    { id: 'R60-E6-002', d: [0.016, -0.004], lugar: 'Baldío', res: ['Escombros'], tam: 'Grande (>10 m²)', quema: false, r2: 'persiste', sector: 6 },
-    { id: 'R60-E7-001', d: [-0.014, -0.003], lugar: 'Canal', res: ['Domiciliario'], tam: 'Mediano (1–10 m²)', quema: true, r2: 'persiste', sector: 7 },
-    { id: 'R60-E7-002', d: [-0.016, -0.007], lugar: 'Banquina', res: ['Poda', 'Escombros'], tam: 'Pequeño (<1 m²)', quema: false, r2: 'desaparecio', sector: 7 }
-  ];
-  var estadoTxt = { persiste: 'Persiste', crecio: 'Creció', desaparecio: 'Desapareció', nuevo: 'Reporte nuevo' };
-  var estadoVar = { persiste: '--warn', crecio: '--crit', desaparecio: '--good', nuevo: '--accent' };
-  var tipos = ['Todos', 'Domiciliario', 'Plásticos', 'Poda', 'Escombros'];
+  var datos = { reportes: [], comentarios: [] };
   var filtro = 'Todos';
+  var seleccionado = null;
+  var ubicacion = null;
+  var tipos = ['Todos', 'Domiciliario', 'Plásticos', 'Poda', 'Escombros', 'Otro'];
   var ficha = document.getElementById('ficha');
-  var logEl = document.getElementById('log');
-
-  function fichaHTML(s) {
-    var ll = s.lat.toFixed(4) + ' / ' + s.lng.toFixed(4);
-    return '<p class="eyebrow">Ficha técnica</p>' +
-      '<p class="code">' + s.id + '</p>' +
-      '<dl><dt>Sector</dt><dd>Equipo ' + s.sector + '</dd>' +
-      '<dt>Coordenadas</dt><dd class="mono">' + ll + '</dd>' +
-      '<dt>Lugar</dt><dd>' + s.lugar + '</dd>' +
-      '<dt>Residuo</dt><dd>' + s.res.join(', ') + '</dd>' +
-      '<dt>Tamaño</dt><dd>' + s.tam + '</dd>' +
-      '<dt>Quema</dt><dd>' + (s.quema ? 'Sí' : 'No') + '</dd>' +
-      '<dt>2.ª ronda</dt><dd><span class="pill ' + s.r2 + '">' + estadoTxt[s.r2] + '</span></dd></dl>';
-  }
 
   var mapOk = typeof L !== 'undefined';
-  var map, layer;
-  sitios.forEach(function (s) { s.lat = C[0] + s.d[0]; s.lng = C[1] + s.d[1]; });
-
-  function icon(estado) {
-    return L.divIcon({ className: '', html: '<div class="mk" style="background:var(' + estadoVar[estado] + ')"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+  var map, capa, marcaNueva;
+  if (mapOk) {
+    map = L.map('map', { scrollWheelZoom: false }).setView(C, 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '© colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+    capa = L.layerGroup().addTo(map);
+  } else {
+    document.getElementById('map').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisá la conexión.</p>';
   }
-  function visibles() { return sitios.filter(function (s) { return filtro === 'Todos' || s.res.indexOf(filtro) !== -1; }); }
+
+  function colorTam(t) { t = String(t || ''); return t.indexOf('Grande') === 0 ? '--crit' : t.indexOf('Mediano') === 0 ? '--warn' : '--teal'; }
+  function icono(v) { return L.divIcon({ className: '', html: '<div class="mk" style="background:var(' + v + ')"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }); }
+  function comentariosDe(id) { return datos.comentarios.filter(function (c) { return c.reporte_id === id; }); }
+  function visibles() { return datos.reportes.filter(function (r) { return filtro === 'Todos' || r.residuos.indexOf(filtro) !== -1; }); }
+
+  function listaComentarios(cs) {
+    if (!cs.length) return '<li class="empty">Sin comentarios todavía.</li>';
+    return cs.slice().reverse().map(function (c) {
+      return '<li><p>' + esc(c.texto) + '</p><span class="meta">' + esc(c.autor || 'Anónimo') + ' · ' + fecha(c.fecha) + '</span></li>';
+    }).join('');
+  }
+
+  function mostrarFicha(r) {
+    seleccionado = r.id;
+    var cs = comentariosDe(r.id);
+    ficha.innerHTML = '<p class="eyebrow">Ficha técnica</p>' +
+      '<p class="code">' + esc(r.id) + '</p>' +
+      '<dl><dt>Fecha</dt><dd>' + fecha(r.fecha) + '</dd>' +
+      '<dt>Coordenadas</dt><dd class="mono">' + r.lat.toFixed(5) + ' / ' + r.lng.toFixed(5) + '</dd>' +
+      '<dt>Lugar</dt><dd>' + esc(r.lugar) + '</dd>' +
+      '<dt>Residuo</dt><dd>' + esc(r.residuos.join(', ')) + '</dd>' +
+      '<dt>Tamaño</dt><dd>' + esc(r.tamano) + '</dd>' +
+      '<dt>Quema</dt><dd>' + (r.quema ? 'Sí' : 'No') + '</dd>' +
+      (r.observaciones ? '<dt>Notas</dt><dd>' + esc(r.observaciones) + '</dd>' : '') +
+      (r.autor ? '<dt>Reportó</dt><dd>' + esc(r.autor) + '</dd>' : '') + '</dl>' +
+      '<p class="eyebrow mt">Comentarios (' + cs.length + ')</p>' +
+      '<ul class="comments small">' + listaComentarios(cs) + '</ul>' +
+      '<form class="mini" id="form-sitio" novalidate>' +
+      '<label class="sr" for="c-texto">Comentario sobre este sitio</label>' +
+      '<textarea id="c-texto" maxlength="400" rows="2" placeholder="¿Sigue ahí? ¿Creció? ¿Se limpió?"></textarea>' +
+      '<label class="sr" for="c-autor">Nombre o curso</label>' +
+      '<input id="c-autor" maxlength="40" placeholder="Nombre o curso (opcional)">' +
+      '<button class="btn primary" type="submit">Comentar</button><p class="msg" id="msg-sitio" role="status"></p></form>' +
+      '<p class="reclamo"><a href="#reclamos">¿Querés hacer un reclamo oficial por este sitio?</a></p>';
+    document.getElementById('form-sitio').addEventListener('submit', function (e) {
+      e.preventDefault();
+      enviar({ tipo: 'comentario', reporte_id: r.id, texto: document.getElementById('c-texto').value, autor: document.getElementById('c-autor').value },
+        document.getElementById('msg-sitio'), function () { cargar(r.id); });
+    });
+  }
+
   function render() {
     var vs = visibles();
     if (mapOk) {
-      layer.clearLayers();
-      vs.forEach(function (s) {
-        var m = L.marker([s.lat, s.lng], { icon: icon(s.r2), title: s.id, keyboard: true });
-        m.on('click', function () { ficha.innerHTML = fichaHTML(s); });
-        m.addTo(layer);
+      capa.clearLayers();
+      vs.forEach(function (r) {
+        var m = L.marker([r.lat, r.lng], { icon: icono(colorTam(r.tamano)), title: r.id, keyboard: true });
+        m.on('click', function () { mostrarFicha(r); });
+        m.addTo(capa);
       });
     }
-    var n = vs.length;
-    var q = vs.filter(function (s) { return s.quema; }).length;
-    var base = vs.filter(function (s) { return s.r2 !== 'nuevo'; });
-    var p = base.filter(function (s) { return s.r2 === 'persiste' || s.r2 === 'crecio'; }).length;
+    var n = vs.length, q = vs.filter(function (r) { return r.quema; }).length;
     document.getElementById('s-total').textContent = n;
     document.getElementById('s-quema').textContent = n ? Math.round(q / n * 100) + '%' : '0%';
-    document.getElementById('s-persist').textContent = base.length ? Math.round(p / base.length * 100) + '%' : '0%';
+    document.getElementById('s-com').textContent = datos.comentarios.length;
+    var gen = datos.comentarios.filter(function (c) { return c.reporte_id === 'general'; });
+    document.getElementById('lista-general').innerHTML = gen.length ? listaComentarios(gen) : '<li class="empty">Todavía no hay comentarios. Dejá el primero.</li>';
   }
 
+  // ---------- Filtros ----------
   var chips = document.getElementById('chips');
   tipos.forEach(function (t) {
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = t; b.id = 'chip-' + t.toLowerCase();
+    b.type = 'button'; b.className = 'chip'; b.textContent = t; b.id = 'chip-' + t.toLowerCase().replace(/[^a-z]/g, '');
     b.setAttribute('aria-pressed', t === filtro ? 'true' : 'false');
     b.addEventListener('click', function () {
       filtro = t;
@@ -1130,46 +1305,89 @@ footer strong { color: var(--ink); }
     chips.appendChild(b);
   });
 
-  if (mapOk) {
-    map = L.map('map', { scrollWheelZoom: false }).setView(C, 14);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '© colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    layer = L.layerGroup().addTo(map);
-  } else {
-    document.getElementById('map').innerHTML = '<p style="padding:16px">No se pudo cargar el mapa. Revisá la conexión.</p>';
+  // ---------- Conexión con la planilla ----------
+  var conectado = !!API_URL;
+  function cargar(abrirId) {
+    if (!conectado) { setEstado('La carga de datos todavía no está conectada. Pronto vas a poder reportar desde acá.', 'aviso'); render(); return; }
+    fetch(API_URL, { method: 'GET' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error();
+      datos.reportes = (j.reportes || []).filter(function (r) { return isFinite(r.lat) && isFinite(r.lng); });
+      datos.comentarios = j.comentarios || [];
+      var n = datos.reportes.length;
+      setEstado(n ? n + (n === 1 ? ' sitio reportado' : ' sitios reportados') + ' por la comunidad.' : 'Todavía no hay reportes. Cargá el primero con el formulario de abajo.', 'ok');
+      render();
+      var id = abrirId || seleccionado;
+      if (id) { var r = datos.reportes.filter(function (x) { return x.id === id; })[0]; if (r) mostrarFicha(r); }
+    }).catch(function () { setEstado('No se pudieron cargar los reportes. Revisá la conexión y recargá la página.', 'error'); render(); });
   }
-  render();
 
-  // ---------- Simulación de reporte ----------
-  var armed = false, nuevos = 0;
-  var simBtn = document.getElementById('sim-btn');
-  function log(lines) { logEl.textContent = lines.join('\n'); }
-  simBtn.addEventListener('click', function () {
-    if (!mapOk) return;
-    armed = true;
-    simBtn.textContent = 'Hacé clic en el mapa…';
-    log(['[celular] Ficha lista. Esperando ubicación…']);
-  });
-  if (mapOk) {
-    map.on('click', function (e) {
-      if (!armed) return;
-      armed = false;
-      nuevos += 1;
-      var s = { id: 'R60-NUEVO-' + String(nuevos).padStart(3, '0'), lat: e.latlng.lat, lng: e.latlng.lng, lugar: 'Baldío', res: ['Domiciliario'], tam: 'Pequeño (<1 m²)', quema: false, r2: 'nuevo', sector: '—' };
-      var t0 = new Date();
-      var hh = t0.toTimeString().slice(0, 8);
-      log(['[' + hh + '] GPS: ' + s.lat.toFixed(4) + ', ' + s.lng.toFixed(4), '[' + hh + '] Enviando por la red RADAR…']);
-      setTimeout(function () {
-        log(['[' + hh + '] GPS: ' + s.lat.toFixed(4) + ', ' + s.lng.toFixed(4), '[' + hh + '] Enviando por la red RADAR…', '[servidor] Recibido y guardado: ' + s.id, '[mapa] Publicado ✓']);
-        sitios.push(s); filtro = 'Todos';
-        Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', c.textContent === 'Todos' ? 'true' : 'false'); });
-        render();
-        ficha.innerHTML = fichaHTML(s);
-        simBtn.textContent = 'Simular otro reporte';
-      }, reduce ? 0 : 900);
-    });
+  function enviar(payload, msgEl, despues) {
+    if (!conectado) { msgEl.textContent = 'La carga de datos todavía no está conectada.'; return; }
+    msgEl.textContent = 'Enviando…';
+    fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) { msgEl.textContent = j.error || 'No se pudo guardar. Probá de nuevo.'; return; }
+        msgEl.textContent = 'Publicado. ¡Gracias!';
+        if (despues) despues(j);
+      })
+      .catch(function () { msgEl.textContent = 'No se pudo enviar. Revisá la conexión y probá de nuevo.'; });
   }
+
+  // ---------- Formulario de reporte ----------
+  var coordsEl = document.getElementById('coords');
+  function setUbicacion(lat, lng) {
+    ubicacion = { lat: lat, lng: lng };
+    coordsEl.textContent = lat.toFixed(5) + ', ' + lng.toFixed(5);
+    if (mapOk) {
+      if (marcaNueva) marcaNueva.setLatLng([lat, lng]); else marcaNueva = L.marker([lat, lng], { icon: icono('--accent') }).addTo(map);
+    }
+  }
+  if (mapOk) map.on('click', function (e) { setUbicacion(e.latlng.lat, e.latlng.lng); });
+  document.getElementById('btn-ubicacion').addEventListener('click', function () {
+    if (!navigator.geolocation) { coordsEl.textContent = 'Tu navegador no permite obtener la ubicación. Hacé clic en el mapa.'; return; }
+    coordsEl.textContent = 'Buscando tu ubicación…';
+    navigator.geolocation.getCurrentPosition(function (p) {
+      setUbicacion(p.coords.latitude, p.coords.longitude);
+      if (mapOk) map.setView([p.coords.latitude, p.coords.longitude], 16);
+    }, function () { coordsEl.textContent = 'No se pudo obtener la ubicación. Hacé clic en el mapa.'; }, { enableHighAccuracy: true, timeout: 10000 });
+  });
+  document.getElementById('form-reporte').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('msg-reporte');
+    if (!ubicacion) { msg.textContent = 'Marcá la ubicación en el mapa o usá tu ubicación.'; return; }
+    var residuos = Array.prototype.map.call(document.querySelectorAll('#f-residuos input:checked'), function (i) { return i.value; });
+    if (!residuos.length) { msg.textContent = 'Elegí al menos un tipo de residuo.'; return; }
+    var form = this;
+    enviar({
+      tipo: 'reporte', lat: ubicacion.lat, lng: ubicacion.lng,
+      lugar: document.getElementById('f-lugar').value, tamano: document.getElementById('f-tamano').value,
+      residuos: residuos, quema: document.getElementById('q-si').checked,
+      observaciones: document.getElementById('f-obs').value, autor: document.getElementById('f-autor').value
+    }, msg, function (j) {
+      form.reset(); ubicacion = null; coordsEl.textContent = 'Sin ubicación: hacé clic en el mapa';
+      if (marcaNueva) { map.removeLayer(marcaNueva); marcaNueva = null; }
+      cargar(j.id);
+    });
+  });
+
+  // ---------- Comentarios generales ----------
+  document.getElementById('form-general').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = this;
+    enviar({ tipo: 'comentario', reporte_id: 'general', texto: document.getElementById('g-texto').value, autor: document.getElementById('g-autor').value },
+      document.getElementById('msg-general'), function () { form.reset(); cargar(); });
+  });
+
+  // ---------- Copiar contactos ----------
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-copy');
+      var ok = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = 'Copiar'; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { b.textContent = t; });
+      else b.textContent = t;
+    });
+  });
 
   // ---------- Cronograma ----------
   var meses = ['Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov'];
@@ -1185,6 +1403,8 @@ footer strong { color: var(--ink); }
     html += '<div class="bar' + (f[3] ? ' hot' : '') + '" style="grid-row:' + row + ';grid-column:' + (f[1] + 1) + ' / ' + (f[2] + 2) + '" role="cell" aria-label="' + meses[f[1] - 1] + ' a ' + meses[f[2] - 1] + '"></div>';
   });
   g.innerHTML = html;
+
+  cargar();
 })();
 </script>
 
