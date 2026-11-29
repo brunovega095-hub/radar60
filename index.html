@@ -238,6 +238,12 @@ textarea { resize: vertical; }
 .rules p { color: var(--muted); }
 @media (max-width: 860px) { .rules { grid-template-columns: 1fr; } }
 
+
+.demo-pill { font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: .08em; color: var(--deep); background: var(--amber); padding: 2px 8px; align-self: center; }
+.simbadge { font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: .08em; color: var(--deep); background: var(--amber); padding: 2px 6px; vertical-align: middle; margin-left: 6px; }
+.simtag { font-style: normal; font-size: 0.62rem; color: var(--amber); letter-spacing: .08em; margin-left: 4px; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) { .demo-pill { font-size: 0.6rem; } }
 footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.9rem; }
 footer .wrap { display: grid; gap: 10px; }
 footer b { color: var(--sand); }
@@ -254,6 +260,7 @@ footer b { color: var(--sand); }
     </a>
     <div class="hud-meta">
       <span class="live" id="live" data-on="0"><i></i><span id="live-txt">CONECTANDO</span></span>
+      <span class="demo-pill" id="demo-pill">MODO DEMOSTRACIÓN · DATOS SIMULADOS</span>
       <span class="opt">SAN PEDRO DE JUJUY</span>
       <span class="opt" id="reloj">--:--</span>
     </div>
@@ -294,6 +301,9 @@ footer b { color: var(--sand); }
           <button type="button" data-dias="0" aria-pressed="true">TODO</button>
           <button type="button" data-dias="30" aria-pressed="false">30 DÍAS</button>
           <button type="button" data-dias="7" aria-pressed="false">7 DÍAS</button>
+        </div>
+        <div class="seg" role="group" aria-label="Datos simulados">
+          <button type="button" id="btn-sim" aria-pressed="true">SIMULACIÓN</button>
         </div>
         <span class="coord" id="coord">−24.2311 · −64.8669</span>
       </div>
@@ -467,6 +477,7 @@ footer b { color: var(--sand); }
   // Mapa
   var map = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true }).setView(C, 14);
   map.zoomControl.setPosition('bottomright');
+  if (window.innerWidth > 860) map.setView([C[0] + 0.002, C[1] - 0.013], 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, className: 'tiles-dark',
     attribution: '© <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>'
@@ -508,10 +519,60 @@ footer b { color: var(--sand); }
   }
   requestAnimationFrame(frame);
 
+
+  // ---------- Base de datos simulada (modo demostración para la defensa) ----------
+  // Datos ficticios: representan cómo se vería el sistema tras el primer barrido del ciclo lectivo.
+  var demo = true;
+  var SIM = [
+    // [dLat, dLng, lugar, residuos, tamaño, quema, días atrás, estado 2.º barrido, notas, equipo]
+    [0.0062, -0.0085, 'Banquina', ['Domiciliario', 'Plásticos'], 2, true, 84, 'persiste', 'Banquina de la ruta, bolsas y restos de quema reciente', 'Equipo 1'],
+    [0.0091, -0.0072, 'Baldío', ['Escombros', 'Poda'], 2, false, 84, 'creció', 'Escombros de obra mezclados con ramas', 'Equipo 1'],
+    [0.0118, -0.0064, 'Esquina', ['Domiciliario'], 0, false, 83, 'desapareció', 'Bolsas junto al poste de luz', 'Equipo 1'],
+    [0.0135, -0.0019, 'Baldío', ['Domiciliario', 'Plásticos'], 1, true, 83, 'persiste', 'Terreno sin cerco, olor fuerte', 'Equipo 2'],
+    [0.0102, 0.0031, 'Canal', ['Plásticos', 'Domiciliario'], 1, false, 82, 'creció', 'Botellas y bolsas tapan parte del canal', 'Equipo 2'],
+    [0.0074, 0.0072, 'Esquina', ['Domiciliario'], 0, false, 82, 'desapareció', 'Se acumula los fines de semana', 'Equipo 2'],
+    [0.0039, 0.0105, 'Canal', ['Plásticos'], 1, false, 81, 'persiste', 'Desagüe pluvial obstruido', 'Equipo 3'],
+    [0.0012, 0.0138, 'Baldío', ['Poda', 'Domiciliario'], 2, true, 81, 'persiste', 'Restos de poda quemados', 'Equipo 3'],
+    [-0.0021, 0.0157, 'Plaza o espacio verde', ['Domiciliario', 'Plásticos'], 0, false, 80, 'desapareció', 'Cesto desbordado en espacio verde', 'Equipo 3'],
+    [-0.0049, 0.0129, 'Canal', ['Plásticos', 'Otro'], 2, false, 80, 'creció', 'Neumáticos y plásticos en la orilla', 'Equipo 4'],
+    [-0.0083, 0.0094, 'Baldío', ['Escombros'], 1, false, 79, 'persiste', 'Escombros sobre la vereda', 'Equipo 4'],
+    [-0.0111, 0.0052, 'Banquina', ['Domiciliario', 'Poda'], 1, true, 79, 'persiste', 'Mezcla de residuos y ramas secas', 'Equipo 4'],
+    [-0.0137, 0.0011, 'Baldío', ['Domiciliario', 'Plásticos', 'Escombros'], 2, true, 78, 'creció', 'El sitio más grande del sector sur', 'Equipo 5'],
+    [-0.0119, -0.0037, 'Esquina', ['Domiciliario'], 0, false, 78, 'desapareció', 'Bolsas en la esquina de la parada', 'Equipo 5'],
+    [-0.0093, -0.0074, 'Canal', ['Plásticos'], 1, false, 77, 'persiste', 'Plásticos atrapados en la rejilla', 'Equipo 5'],
+    [-0.0061, -0.0082, 'Banquina', ['Escombros', 'Otro'], 1, false, 77, 'persiste', 'Restos de muebles y escombros', 'Equipo 6'],
+    [-0.0028, -0.0102, 'Baldío', ['Poda'], 0, true, 76, 'desapareció', 'Poda acumulada y quemada', 'Equipo 6'],
+    [0.0018, -0.0068, 'Esquina', ['Domiciliario', 'Plásticos'], 0, false, 76, 'persiste', 'Punto fijo de arrojo nocturno', 'Equipo 6'],
+    [0.0031, -0.0042, 'Baldío', ['Domiciliario'], 1, false, 75, 'persiste', 'Detrás de un galpón abandonado', 'Equipo 7'],
+    [-0.0034, -0.0051, 'Esquina', ['Plásticos'], 0, false, 75, 'desapareció', 'Botellas y envoltorios', 'Equipo 7'],
+    [-0.0047, 0.0046, 'Baldío', ['Escombros', 'Domiciliario'], 1, false, 74, 'creció', 'Crece hacia la vereda', 'Equipo 7'],
+    [0.0054, 0.0021, 'Esquina', ['Domiciliario'], 0, false, 12, 'nuevo', 'Apareció después del segundo barrido', '4.º año'],
+    [-0.0074, 0.0118, 'Canal', ['Plásticos', 'Domiciliario'], 1, true, 5, 'nuevo', 'Sitio nuevo junto al canal', '4.º año'],
+    [0.0084, -0.0058, 'Baldío', ['Poda'], 1, false, 0.12, 'nuevo', 'Reporte cargado esta mañana', 'Comunidad']
+  ];
+  var TXT_EST = { persiste: 'Persiste en el 2.º barrido', 'creció': 'Creció en el 2.º barrido', 'desapareció': 'Desapareció en el 2.º barrido', nuevo: 'Sitio nuevo, aún sin 2.º barrido' };
+  var TAMS = ['Pequeño (<1 m²)', 'Mediano (1–10 m²)', 'Grande (>10 m²)'];
+  var DEMO = { reportes: [], comentarios: [] };
+  SIM.forEach(function (x, i) {
+    var id = 'SIM-' + ('00' + (i + 1)).slice(-3);
+    var f = new Date(Date.now() - x[6] * 864e5);
+    DEMO.reportes.push({ id: id, fecha: f.toISOString(), lat: C[0] + x[0], lng: C[1] + x[1], lugar: x[2], residuos: x[3], tamano: TAMS[x[4]], quema: x[5], observaciones: x[8], autor: x[9], sim: true, estado: x[7] });
+    if (x[7] !== 'nuevo') DEMO.comentarios.push({ id: 'SC-' + i, fecha: new Date(Date.now() - (x[6] - 60) * 864e5).toISOString(), reporte_id: id, autor: x[9] + ' · 2.º barrido', texto: TXT_EST[x[7]] + '.', sim: true });
+  });
+  [[30, 'Prof. Vega', 'Arrancamos el primer barrido. Cada equipo releva su sector con el protocolo de campo: siempre acompañados y sin tocar residuos.'],
+   [26, 'Equipo 3', 'El canal del sector este es el punto más crítico: tres sitios en menos de 300 m.'],
+   [18, 'Geografía 4.º', 'Al cruzar el mapa con los barrios, la densidad es mayor donde hay más terrenos sin cerco.'],
+   [11, 'Matemática 4.º', 'De 21 sitios del primer barrido, 15 siguen o crecieron: la probabilidad estimada de reaparición es 0,71.'],
+   [6, 'Sociología 4.º', 'En las encuestas, la mayoría dice que tira ahí "porque el camión no pasa". Hay que contrastarlo con los horarios de recolección.'],
+   [2, 'Equipo 6', 'Propuesta para el stand: mostrar el antes y después de los sitios que desaparecieron.']
+  ].forEach(function (c, i) { DEMO.comentarios.push({ id: 'SG-' + i, fecha: new Date(Date.now() - c[0] * 864e5).toISOString(), reporte_id: 'general', autor: c[1], texto: c[2], sim: true }); });
+  function V() { return demo ? { reportes: datos.reportes.concat(DEMO.reportes), comentarios: datos.comentarios.concat(DEMO.comentarios) } : datos; }
+
   function filtrados() {
-    if (!dias) return datos.reportes;
+    var rs = V().reportes;
+    if (!dias) return rs;
     var lim = Date.now() - dias * 864e5;
-    return datos.reportes.filter(function (r) { return new Date(r.fecha).getTime() >= lim; });
+    return rs.filter(function (r) { return new Date(r.fecha).getTime() >= lim; });
   }
   function icono(color, cls) { return L.divIcon({ className: '', html: '<div class="mk ' + (cls || '') + '" style="background:' + color + ';color:' + color + '"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }); }
 
@@ -535,14 +596,14 @@ footer b { color: var(--sand); }
     var n = vs.length, q = vs.filter(function (r) { return r.quema; }).length;
     $('r-total').textContent = n;
     $('r-quema').textContent = n ? Math.round(q / n * 100) + '%' : '0%';
-    var ult = datos.reportes.slice().sort(function (a, b) { return new Date(b.fecha) - new Date(a.fecha); })[0];
+    var ult = V().reportes.slice().sort(function (a, b) { return new Date(b.fecha) - new Date(a.fecha); })[0];
     $('r-ultimo').textContent = ult ? hace(ult.fecha) : '—';
-    var gen = datos.comentarios.filter(function (c) { return c.reporte_id === 'general'; });
+    var gen = V().comentarios.filter(function (c) { return c.reporte_id === 'general'; });
     $('lista-general').innerHTML = gen.length ? bitacora(gen) : '<li><span class="empty">La bitácora está vacía. Escribí la primera entrada.</span></li>';
   }
   function bitacora(cs) {
     return cs.slice().reverse().map(function (c) {
-      return '<li><time>' + fch(c.fecha) + '</time><div><span class="who">' + esc(c.autor || 'ANÓNIMO') + '</span>' + esc(c.texto) + '</div></li>';
+      return '<li><time>' + fch(c.fecha) + '</time><div><span class="who">' + esc(c.autor || 'ANÓNIMO') + (c.sim ? ' <em class="simtag">SIMULADO</em>' : '') + '</span>' + esc(c.texto) + '</div></li>';
     }).join('');
   }
 
@@ -551,6 +612,9 @@ footer b { color: var(--sand); }
     capa = c; $('capa-puntos').setAttribute('aria-pressed', c === 'puntos'); $('capa-densidad').setAttribute('aria-pressed', c === 'densidad');
     if (c === 'puntos') { map.removeLayer(capaDens); map.addLayer(capaPuntos); } else { map.removeLayer(capaPuntos); map.addLayer(capaDens); }
   }
+  $('btn-sim').addEventListener('click', function () {
+    demo = !demo; this.setAttribute('aria-pressed', demo); $('demo-pill').hidden = !demo; render();
+  });
   $('capa-puntos').addEventListener('click', function () { setCapa('puntos'); });
   $('capa-densidad').addEventListener('click', function () { setCapa('densidad'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-dias]'), function (b) {
@@ -570,8 +634,13 @@ footer b { color: var(--sand); }
 
   // Ficha de un sitio
   function abrirFicha(r) {
-    var cs = datos.comentarios.filter(function (c) { return c.reporte_id === r.id; });
-    dBody.innerHTML = '<div class="sheet"><p class="code">' + esc(r.id) + '</p></div>' +
+    var cs = V().comentarios.filter(function (c) { return c.reporte_id === r.id; });
+    var form = r.sim ? '<p class="hint">Reporte simulado para la demostración: el seguimiento está cerrado.</p>' :
+      '<form class="cform" id="form-sitio" novalidate><label class="sr" for="c-texto">Comentario sobre este sitio</label>' +
+      '<textarea id="c-texto" maxlength="400" rows="2" placeholder="Contá cómo está el sitio hoy"></textarea>' +
+      '<div class="row"><label class="sr" for="c-autor">Nombre o curso</label><input id="c-autor" maxlength="40" placeholder="Nombre o curso (opcional)"><button class="btn go" type="submit">Enviar</button></div>' +
+      '<p class="msg" id="msg-sitio" role="status"></p></form>';
+    dBody.innerHTML = '<div class="sheet"><p class="code">' + esc(r.id) + (r.sim ? ' <span class="simbadge">SIMULADO · DEMOSTRACIÓN</span>' : '') + '</p></div>' +
       '<div class="sheet"><dl>' +
       '<dt>Fecha</dt><dd>' + fch(r.fecha) + '</dd>' +
       '<dt>Posición</dt><dd class="mono">' + r.lat.toFixed(5) + ', ' + r.lng.toFixed(5) + '</dd>' +
@@ -580,17 +649,15 @@ footer b { color: var(--sand); }
       '<dt>Tamaño</dt><dd><span style="color:' + COL[tamKey(r.tamano)] + '">●</span> ' + esc(r.tamano) + '</dd>' +
       '<dt>Quema</dt><dd>' + (r.quema ? '<span style="color:var(--red)">Sí</span>' : 'No') + '</dd>' +
       (r.observaciones ? '<dt>Notas</dt><dd>' + esc(r.observaciones) + '</dd>' : '') +
-      (r.autor ? '<dt>Reportó</dt><dd>' + esc(r.autor) + '</dd>' : '') + '</dl></div>' +
+      (r.autor ? '<dt>Reportó</dt><dd>' + esc(r.autor) + '</dd>' : '') +
+      (r.estado ? '<dt>Estado</dt><dd>' + esc(TXT_EST[r.estado]) + '</dd>' : '') + '</dl></div>' +
       '<div class="step"><span class="label">Seguimiento (' + cs.length + ')</span>' +
       '<ul class="log">' + (cs.length ? bitacora(cs) : '<li><span class="empty">Sin seguimiento todavía. ¿Sigue ahí? ¿Creció? ¿Se limpió?</span></li>') + '</ul>' +
-      '<form class="cform" id="form-sitio" novalidate><label class="sr" for="c-texto">Comentario sobre este sitio</label>' +
-      '<textarea id="c-texto" maxlength="400" rows="2" placeholder="Contá cómo está el sitio hoy"></textarea>' +
-      '<div class="row"><label class="sr" for="c-autor">Nombre o curso</label><input id="c-autor" maxlength="40" placeholder="Nombre o curso (opcional)"><button class="btn go" type="submit">Enviar</button></div>' +
-      '<p class="msg" id="msg-sitio" role="status"></p></form></div>' +
+      form + '</div>' +
       '<p class="hint"><a href="#reclamos" id="ir-reclamos">¿Querés hacer un reclamo oficial por este sitio? Ver canales →</a></p>';
     abrir('Ficha técnica');
     $('ir-reclamos').addEventListener('click', cerrar);
-    $('form-sitio').addEventListener('submit', function (e) {
+    if ($('form-sitio')) $('form-sitio').addEventListener('submit', function (e) {
       e.preventDefault();
       enviar({ tipo: 'comentario', reporte_id: r.id, texto: $('c-texto').value, autor: $('c-autor').value }, $('msg-sitio'), null, function () {
         cargar(function () { var x = datos.reportes.filter(function (y) { return y.id === r.id; })[0]; if (x) abrirFicha(x); });
@@ -709,6 +776,7 @@ footer b { color: var(--sand); }
     });
   });
 
+  render();
   cargar();
   setInterval(function () { if (!document.hidden) cargar(); }, 60000);
 })();
