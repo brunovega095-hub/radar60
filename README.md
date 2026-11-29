@@ -12,3 +12,9 @@ Estudiantes de 4.º año relevan los micro basurales de su entorno, los envían 
 Proyecto elaborado para la unidad curricular Proyectos Educativos con TIC — Profesorado de Educación Secundaria en TIC, IES N° 9 "Juana Azurduy".
 
 > Prototipo: los puntos del mapa son ejemplos ficticios. Mapa base © colaboradores de OpenStreetMap.
+
+## Cómo funciona la carga de datos
+
+- Los reportes y comentarios se guardan en la planilla de Google **RADAR 60 - Datos** (hojas `reportes` y `comentarios`), mediante el script de `apps-script/Codigo.gs` publicado como aplicación web.
+- Se publican al instante. Para ocultar un reporte o comentario, escribir `FALSE` en su columna `visible`.
+- La página registra lugares, nunca personas: no se piden fotos, nombres de vecinos ni domicilios.
