@@ -261,6 +261,21 @@ textarea { resize: vertical; }
 footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.9rem; }
 footer .wrap { display: grid; gap: 10px; }
 footer b { color: var(--sand); }
+.qr-btn svg { width: 18px; height: 18px; }
+.qr-modal { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: color-mix(in srgb, var(--deep) 88%, transparent); backdrop-filter: blur(4px); }
+.qr-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--signal); padding: 28px 36px 22px; width: min(440px, 100%); display: grid; gap: 14px; justify-items: center; text-align: center; }
+.qr-card .label { color: var(--sweep); }
+.qr-card h2 { font-family: var(--f-display); font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1; margin: 0; text-transform: uppercase; color: var(--sand); }
+.qr-frame { position: relative; background: #f4efe3; padding: 14px; width: min(320px, 78vw); aspect-ratio: 1; max-width: 100%; }
+.qr-frame .qr-svg { display: block; width: 100%; height: 100%; }
+.qr-frame::before, .qr-frame::after { content: ""; position: absolute; width: 26px; height: 26px; border: 3px solid var(--signal); }
+.qr-frame::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+.qr-frame::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+.qr-url { font-family: var(--f-mono); font-size: 0.82rem; color: var(--muted); word-break: break-all; user-select: all; }
+.qr-card .x { position: absolute; top: 8px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 1.2rem; cursor: pointer; padding: 6px 10px; }
+.qr-card .x:hover { color: var(--sand); }
+.qr-steps { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.qr-steps b { color: var(--sand); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -282,6 +297,7 @@ footer b { color: var(--sand); }
       <a href="#como">Cómo funciona</a>
       <a href="#bitacora">Bitácora</a>
       <a href="#reclamos">Reclamos</a>
+      <a href="#qr" id="nav-qr">QR</a>
     </nav>
   </div>
 </header>
@@ -299,6 +315,7 @@ footer b { color: var(--sand); }
         <div class="cta-row">
           <button class="btn go" type="button" id="abrir-reporte">+ Reportar un micro basural</button>
           <a class="btn" href="#como">Cómo funciona</a>
+          <button class="btn qr-btn" type="button" id="abrir-qr"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm6 0h2v2h-2z"/></svg> Código QR</button>
         </div>
       </div>
       <div class="readout" aria-live="polite">
@@ -469,6 +486,17 @@ footer b { color: var(--sand); }
     <p>Los reportes y comentarios los carga la comunidad y se revisan periódicamente. Mapa base © colaboradores de OpenStreetMap.</p>
   </div>
 </footer>
+
+<div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title" hidden>
+  <div class="qr-card">
+    <button class="x" type="button" id="cerrar-qr" aria-label="Cerrar código QR">✕</button>
+    <span class="label">Colegio Secundario N° 60 · RADAR 60</span>
+    <h2 id="qr-title">Escaneá y reportá</h2>
+    <div class="qr-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr-svg" role="img" aria-label="Código QR que lleva a la página de RADAR 60" shape-rendering="crispEdges"><path class="qrline" stroke="#0a1d22" d="M2 2.5h7m2 0h1m1 0h1m2 0h1m2 0h2m3 0h2m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h3m1 0h1m6 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h6m4 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h4m2 0h3m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m3 0h1m1 0h1m3 0h5m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h1m3 0h2m1 0h1m3 0h2m-22 1h1m2 0h1m1 0h1m1 0h3m1 0h1m3 0h2m1 0h4m1 0h2m1 0h2m1 0h1m-31 1h2m2 0h1m3 0h2m4 0h2m4 0h1m2 0h1m1 0h1m3 0h3m-26 1h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h2m1 0h1m5 0h1m1 0h1m-32 1h2m1 0h3m5 0h2m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-32 1h2m1 0h4m1 0h3m1 0h1m2 0h1m1 0h6m1 0h2m1 0h2m-28 1h3m2 0h6m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m-31 1h2m2 0h3m5 0h2m1 0h1m4 0h2m1 0h4m1 0h1m1 0h2m-31 1h5m2 0h1m2 0h2m3 0h1m1 0h4m2 0h3m1 0h1m-23 1h2m1 0h1m2 0h2m1 0h3m3 0h4m1 0h1m1 0h1m2 0h1m-32 1h3m2 0h1m4 0h4m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h3m-32 1h1m3 0h3m2 0h1m1 0h1m2 0h2m2 0h1m1 0h8m1 0h1m-30 1h3m1 0h1m4 0h1m3 0h3m1 0h1m3 0h1m1 0h2m1 0h2m4 0h1m-33 1h2m3 0h7m1 0h2m2 0h2m1 0h3m1 0h1m1 0h4m1 0h2m-33 1h1m2 0h3m4 0h1m1 0h3m2 0h2m1 0h1m1 0h4m1 0h1m3 0h1m-28 1h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m5 0h2m2 0h2m2 0h1m-24 1h4m1 0h1m3 0h1m3 0h1m2 0h1m1 0h2m3 0h2m-33 1h5m1 0h2m3 0h1m2 0h1m2 0h1m1 0h1m1 0h9m1 0h1m-24 1h4m2 0h5m1 0h1m2 0h2m3 0h1m1 0h2m-32 1h7m3 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m3 0h2m1 0h1m2 0h2m3 0h2m1 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h1m2 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h2m2 0h1m1 0h1m1 0h1m3 0h6m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h2m2 0h3m1 0h5m-30 1h1m5 0h1m1 0h1m1 0h3m1 0h2m3 0h3m1 0h2m1 0h1m-27 1h7m2 0h1m4 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1"/></svg></div>
+    <p class="qr-steps">Abrí la cámara del celular, apuntá al código y tocá <b>“+&nbsp;Reportar un micro basural”</b>. Sin cuenta ni instalación.</p>
+    <span class="qr-url">brunovega095-hub.github.io/radar60</span>
+  </div>
+</div>
 
 <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
   <header><span class="label" id="drawer-title">Ficha</span><button class="x" type="button" id="cerrar" aria-label="Cerrar panel">✕</button></header>
@@ -802,6 +830,18 @@ footer b { color: var(--sand); }
   }
   map.on('click', function (e) { if (modoUbicar && drawer.dataset.open === '1') fijar(e.latlng.lat, e.latlng.lng); });
   $('abrir-reporte').addEventListener('click', abrirReporte);
+  // Código QR: botón, enlace del menú y acceso directo con #qr (útil para proyectar)
+  const qrModal = $('qr-modal');
+  let qrPrevFocus = null;
+  function abrirQR() { qrPrevFocus = document.activeElement; qrModal.hidden = false; $('cerrar-qr').focus(); }
+  function cerrarQR() { qrModal.hidden = true; if (location.hash === '#qr') history.replaceState(null, '', location.pathname + location.search); if (qrPrevFocus && qrPrevFocus.focus) qrPrevFocus.focus(); }
+  $('abrir-qr').addEventListener('click', abrirQR);
+  $('nav-qr').addEventListener('click', function (e) { e.preventDefault(); abrirQR(); });
+  $('cerrar-qr').addEventListener('click', cerrarQR);
+  qrModal.addEventListener('click', function (e) { if (e.target === qrModal) cerrarQR(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !qrModal.hidden) cerrarQR(); });
+  window.addEventListener('hashchange', function () { if (location.hash === '#qr') abrirQR(); });
+  if (location.hash === '#qr') abrirQR();
 
   // Red
   function setLive(on, txt) { $('live').dataset.on = on ? '1' : '0'; $('live-txt').textContent = txt; }
