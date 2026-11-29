@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RADAR 60</title>
 <meta name="description" content="RADAR 60: consola escolar de monitoreo de micro basurales en San Pedro de Jujuy, creada por estudiantes del Colegio Secundario N° 60.">
-<meta name="theme-color" content="#0a1d22">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -13,17 +13,19 @@
 <style>
 /* Concepto: consola de radar ambiental. El mapa es la portada; paneles HUD flotan sobre él. Un solo mundo visual oscuro, deliberado. */
 :root {
-  --deep: #0a1d22;
-  --panel: #10292f;
-  --panel-2: #163741;
-  --line: #24505a;
-  --sand: #e9e2d2;
-  --muted: #9db5b2;
-  --sweep: #9be7d8;
+  /* Colores institucionales: negro, rojo y blanco del Profesorado en TIC; celeste y verde del IES N° 9 */
+  --deep: #0b0c0e;
+  --panel: #141619;
+  --panel-2: #1c1f23;
+  --line: #34383f;
+  --sand: #f4f4f2;
+  --muted: #a9afb7;
+  --sweep: #8fd3f0;
   --amber: #f2b33d;
-  --signal: #ff7a2f;
-  --red: #ff5468;
-  --ok: #7ad99a;
+  --signal: #e3141b;
+  --red: #ff3b3f;
+  --ok: #2fb35a;
+  --green: #2fb35a;
   --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -63,11 +65,11 @@ button { font: inherit; color: inherit; }
 
 /* Consola: mapa + paneles */
 .console { position: relative; height: min(78vh, 760px); min-height: 560px; border-bottom: 1px solid var(--line); overflow: hidden; }
-#map { position: absolute; inset: 0; background: #0c2227; }
+#map { position: absolute; inset: 0; background: #0d0e10; }
 #sweep { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 450; }
 .leaflet-container { font-family: var(--f-body); }
-.tiles-dark { filter: invert(1) hue-rotate(185deg) brightness(0.82) contrast(0.92) saturate(0.45); }
-.leaflet-control-attribution { background: rgba(10,29,34,.8) !important; color: var(--muted) !important; }
+.tiles-dark { filter: invert(1) hue-rotate(185deg) brightness(0.82) contrast(0.92) saturate(0.12); }
+.leaflet-control-attribution { background: rgba(11,12,14,.85) !important; color: var(--muted) !important; }
 .leaflet-control-attribution a { color: var(--sweep) !important; }
 .leaflet-bar a { background: var(--panel) !important; color: var(--sand) !important; border-color: var(--line) !important; }
 .overlay { position: absolute; z-index: 600; pointer-events: none; inset: 0; }
@@ -79,7 +81,7 @@ button { font: inherit; color: inherit; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--sand); padding: 10px 16px; font-weight: 600; text-decoration: none; cursor: pointer; border-radius: 2px; }
 .btn:hover { border-color: var(--sweep); }
-.btn.go { background: var(--signal); border-color: var(--signal); color: #1b0c03; }
+.btn.go { background: var(--signal); border-color: var(--signal); color: #fff; }
 .btn.go:hover { filter: brightness(1.08); }
 .readout { pointer-events: auto; position: absolute; top: 28px; right: max(16px, env(safe-area-inset-right, 0px)); width: 260px; display: grid; gap: 8px; }
 .cell { background: color-mix(in srgb, var(--deep) 82%, transparent); border: 1px solid var(--line); padding: 10px 14px; backdrop-filter: blur(4px); }
@@ -141,7 +143,7 @@ button { font: inherit; color: inherit; }
 .gps .mono { font-size: 0.82rem; color: var(--muted); }
 .toggle { display: inline-flex; border: 1px solid var(--line); }
 .toggle button { border: 0; background: var(--deep); padding: 8px 16px; cursor: pointer; }
-.toggle button[aria-pressed="true"] { background: var(--red); color: #1d0307; font-weight: 600; }
+.toggle button[aria-pressed="true"] { background: var(--red); color: #fff; font-weight: 600; }
 .toggle button[data-v="no"][aria-pressed="true"] { background: var(--sweep); color: var(--deep); }
 input, textarea { font: inherit; color: var(--sand); background: var(--deep); border: 1px solid var(--line); padding: 9px 11px; width: 100%; border-radius: 0; }
 textarea { resize: vertical; }
@@ -155,7 +157,7 @@ textarea { resize: vertical; }
 .node span { font-size: 0.74rem; color: var(--muted); font-family: var(--f-mono); }
 .node[data-s="on"] i { border-color: var(--sweep); color: var(--deep); background: var(--sweep); box-shadow: 0 0 14px color-mix(in srgb, var(--sweep) 60%, transparent); }
 .node[data-s="on"] span { color: var(--sand); }
-.node[data-s="err"] i { border-color: var(--red); background: var(--red); color: #1d0307; }
+.node[data-s="err"] i { border-color: var(--red); background: var(--red); color: #fff; }
 .msg { font-size: 0.9rem; color: var(--sweep); min-height: 1.4em; }
 .msg[data-err="1"] { color: var(--red); }
 
@@ -266,7 +268,7 @@ footer b { color: var(--sand); }
 .qr-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--signal); padding: 28px 36px 22px; width: min(440px, 100%); display: grid; gap: 14px; justify-items: center; text-align: center; }
 .qr-card .label { color: var(--sweep); }
 .qr-card h2 { font-family: var(--f-display); font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1; margin: 0; text-transform: uppercase; color: var(--sand); }
-.qr-frame { position: relative; background: #f4efe3; padding: 14px; width: min(320px, 78vw); aspect-ratio: 1; max-width: 100%; }
+.qr-frame { position: relative; background: #ffffff; padding: 14px; width: min(320px, 78vw); aspect-ratio: 1; max-width: 100%; }
 .qr-frame .qr-svg { display: block; width: 100%; height: 100%; }
 .qr-frame::before, .qr-frame::after { content: ""; position: absolute; width: 26px; height: 26px; border: 3px solid var(--signal); }
 .qr-frame::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
@@ -276,6 +278,23 @@ footer b { color: var(--sand); }
 .qr-card .x:hover { color: var(--sand); }
 .qr-steps { font-size: 0.9rem; color: var(--muted); margin: 0; }
 .qr-steps b { color: var(--sand); }
+.hud::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--sweep) 0 25%, var(--green) 25% 50%, var(--sand) 50% 62%, var(--signal) 62% 100%); }
+.inst { display: flex; align-items: center; gap: 8px; }
+.inst img { height: 38px; width: auto; display: block; }
+.hud nav + .inst { margin-left: 4px; }
+@media (max-width: 860px) { .inst { margin-left: auto; } .inst img { height: 32px; } }
+.foot-inst { display: flex; align-items: center; gap: 18px; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.foot-inst img { height: 76px; width: auto; }
+.foot-inst span { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: .06em; color: var(--muted); line-height: 1.6; }
+.foot-inst span b { color: var(--sand); }
+.qr-inst { display: flex; gap: 12px; align-items: center; }
+.qr-inst img { height: 46px; width: auto; }
+.logo, .hud-meta, .hud-meta > span, .hud nav a { white-space: nowrap; }
+.inst { flex-shrink: 0; }
+.dp-s { display: none; }
+@media (max-width: 1240px) { .hud-meta .opt { display: none; } }
+@media (max-width: 1020px) { .dp-l { display: none; } .dp-s { display: inline; } }
+@media (max-width: 420px) { .hud .wrap { gap: 10px; } .logo { font-size: 1.35rem; } .hud-meta { gap: 10px; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -284,12 +303,12 @@ footer b { color: var(--sand); }
 <header class="hud">
   <div class="wrap">
     <a class="logo" href="#consola" aria-label="RADAR 60, inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#24505a" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="#24505a" stroke-width="2"/><path d="M16 16 L28 9" stroke="#9be7d8" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="20" r="2.6" fill="#ff7a2f"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#34383f" stroke-width="2"/><circle cx="16" cy="16" r="8" fill="none" stroke="#34383f" stroke-width="2"/><path d="M16 16 L28 9" stroke="#8fd3f0" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="20" r="2.6" fill="#e3141b"/></svg>
       RADAR 60
     </a>
     <div class="hud-meta">
       <span class="live" id="live" data-on="0"><i></i><span id="live-txt">CONECTANDO</span></span>
-      <span class="demo-pill" id="demo-pill">MODO DEMOSTRACIÓN · DATOS SIMULADOS</span>
+      <span class="demo-pill" id="demo-pill"><span class="dp-l">MODO DEMOSTRACIÓN · DATOS SIMULADOS</span><span class="dp-s" aria-hidden="true">DEMO</span></span>
       <span class="opt">SAN PEDRO DE JUJUY</span>
       <span class="opt" id="reloj">--:--</span>
     </div>
@@ -299,6 +318,10 @@ footer b { color: var(--sand); }
       <a href="#reclamos">Reclamos</a>
       <a href="#qr" id="nav-qr">QR</a>
     </nav>
+    <div class="inst">
+      <img src="img/logo-ies9.png" width="158" height="200" alt="Logo del IES N° 9 Juana Azurduy">
+      <img src="img/logo-tic.png" width="201" height="200" alt="Logo del Profesorado de Educación Secundaria en TIC">
+    </div>
   </div>
 </header>
 
@@ -359,10 +382,10 @@ footer b { color: var(--sand); }
     <div class="flow">
       <div class="flow-line" aria-hidden="true"></div>
       <div class="packet" aria-hidden="true"></div>
-      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#9be7d8" stroke-width="2.4"><rect x="14" y="5" width="20" height="38" rx="3"/><circle cx="24" cy="37" r="1.6" fill="#9be7d8"/><path d="M19 16h10M19 21h10M19 26h6"/></svg></div><span class="n">01 · TERRENO</span><h3>Celular</h3><p>Foto, tipo de residuo y posición GPS calculada con satélites de órbita media.</p></div>
-      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#9be7d8" stroke-width="2.4"><rect x="6" y="28" width="36" height="12" rx="2"/><path d="M14 28 L10 12M34 28 L38 12"/><path d="M18 18a9 9 0 0 1 12 0M14 13a15 15 0 0 1 20 0"/><circle cx="14" cy="34" r="1.6" fill="#9be7d8"/><circle cx="20" cy="34" r="1.6" fill="#9be7d8"/></svg></div><span class="n">02 · RED</span><h3>Router</h3><p>Red inalámbrica dedicada, separada de la administrativa y configurada con criterios de seguridad.</p></div>
-      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#9be7d8" stroke-width="2.4"><rect x="10" y="6" width="28" height="11" rx="2"/><rect x="10" y="19" width="28" height="11" rx="2"/><rect x="10" y="32" width="28" height="10" rx="2"/><circle cx="16" cy="11.5" r="1.6" fill="#ff7a2f"/><circle cx="16" cy="24.5" r="1.6" fill="#9be7d8"/><circle cx="16" cy="37" r="1.6" fill="#9be7d8"/></svg></div><span class="n">03 · SERVIDOR</span><h3>Servidor</h3><p>Un sistema cliente-servidor recibe, guarda y respalda cada reporte.</p></div>
-      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#9be7d8" stroke-width="2.4"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/><circle cx="35" cy="20" r="3" fill="#ff7a2f" stroke="none"/></svg></div><span class="n">04 · MAPA</span><h3>Mapa vivo</h3><p>El dato aparece en el radar y lo analizan Geografía, Sociología y Matemática.</p></div>
+      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#8fd3f0" stroke-width="2.4"><rect x="14" y="5" width="20" height="38" rx="3"/><circle cx="24" cy="37" r="1.6" fill="#8fd3f0"/><path d="M19 16h10M19 21h10M19 26h6"/></svg></div><span class="n">01 · TERRENO</span><h3>Celular</h3><p>Foto, tipo de residuo y posición GPS calculada con satélites de órbita media.</p></div>
+      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#8fd3f0" stroke-width="2.4"><rect x="6" y="28" width="36" height="12" rx="2"/><path d="M14 28 L10 12M34 28 L38 12"/><path d="M18 18a9 9 0 0 1 12 0M14 13a15 15 0 0 1 20 0"/><circle cx="14" cy="34" r="1.6" fill="#8fd3f0"/><circle cx="20" cy="34" r="1.6" fill="#8fd3f0"/></svg></div><span class="n">02 · RED</span><h3>Router</h3><p>Red inalámbrica dedicada, separada de la administrativa y configurada con criterios de seguridad.</p></div>
+      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#8fd3f0" stroke-width="2.4"><rect x="10" y="6" width="28" height="11" rx="2"/><rect x="10" y="19" width="28" height="11" rx="2"/><rect x="10" y="32" width="28" height="10" rx="2"/><circle cx="16" cy="11.5" r="1.6" fill="#e3141b"/><circle cx="16" cy="24.5" r="1.6" fill="#8fd3f0"/><circle cx="16" cy="37" r="1.6" fill="#8fd3f0"/></svg></div><span class="n">03 · SERVIDOR</span><h3>Servidor</h3><p>Un sistema cliente-servidor recibe, guarda y respalda cada reporte.</p></div>
+      <div class="station"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#8fd3f0" stroke-width="2.4"><path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5z"/><path d="M18 7v29M30 12v29"/><circle cx="35" cy="20" r="3" fill="#e3141b" stroke="none"/></svg></div><span class="n">04 · MAPA</span><h3>Mapa vivo</h3><p>El dato aparece en el radar y lo analizan Geografía, Sociología y Matemática.</p></div>
     </div>
   </div>
 </section>
@@ -481,6 +504,11 @@ footer b { color: var(--sand); }
 
 <footer>
   <div class="wrap">
+    <div class="foot-inst">
+      <img src="img/logo-ies9.png" width="158" height="200" alt="Logo del IES N° 9 Juana Azurduy" loading="lazy">
+      <img src="img/logo-tic.png" width="201" height="200" alt="Logo del Profesorado de Educación Secundaria en TIC" loading="lazy">
+      <span><b>IES N° 9 "JUANA AZURDUY"</b><br>Profesorado de Educación Secundaria en TIC<br>San Pedro de Jujuy</span>
+    </div>
     <p><b>RADAR 60</b> · Red de Alerta y Datos Ambientales · Área de Informática · Colegio Secundario N° 60, San Pedro de Jujuy.</p>
     <p>Docente responsable: Prof. Vega, Bruno Gabriel. Proyecto elaborado para Proyectos Educativos con TIC, Profesorado de Educación Secundaria en TIC, IES N° 9 "Juana Azurduy".</p>
     <p>Los reportes y comentarios los carga la comunidad y se revisan periódicamente. Mapa base © colaboradores de OpenStreetMap.</p>
@@ -490,9 +518,10 @@ footer b { color: var(--sand); }
 <div class="qr-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title" hidden>
   <div class="qr-card">
     <button class="x" type="button" id="cerrar-qr" aria-label="Cerrar código QR">✕</button>
+    <div class="qr-inst"><img src="img/logo-ies9.png" width="158" height="200" alt="IES N° 9"><img src="img/logo-tic.png" width="201" height="200" alt="Profesorado en TIC"></div>
     <span class="label">Colegio Secundario N° 60 · RADAR 60</span>
     <h2 id="qr-title">Escaneá y reportá</h2>
-    <div class="qr-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr-svg" role="img" aria-label="Código QR que lleva a la página de RADAR 60" shape-rendering="crispEdges"><path class="qrline" stroke="#0a1d22" d="M2 2.5h7m2 0h1m1 0h1m2 0h1m2 0h2m3 0h2m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h3m1 0h1m6 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h6m4 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h4m2 0h3m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m3 0h1m1 0h1m3 0h5m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h1m3 0h2m1 0h1m3 0h2m-22 1h1m2 0h1m1 0h1m1 0h3m1 0h1m3 0h2m1 0h4m1 0h2m1 0h2m1 0h1m-31 1h2m2 0h1m3 0h2m4 0h2m4 0h1m2 0h1m1 0h1m3 0h3m-26 1h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h2m1 0h1m5 0h1m1 0h1m-32 1h2m1 0h3m5 0h2m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-32 1h2m1 0h4m1 0h3m1 0h1m2 0h1m1 0h6m1 0h2m1 0h2m-28 1h3m2 0h6m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m-31 1h2m2 0h3m5 0h2m1 0h1m4 0h2m1 0h4m1 0h1m1 0h2m-31 1h5m2 0h1m2 0h2m3 0h1m1 0h4m2 0h3m1 0h1m-23 1h2m1 0h1m2 0h2m1 0h3m3 0h4m1 0h1m1 0h1m2 0h1m-32 1h3m2 0h1m4 0h4m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h3m-32 1h1m3 0h3m2 0h1m1 0h1m2 0h2m2 0h1m1 0h8m1 0h1m-30 1h3m1 0h1m4 0h1m3 0h3m1 0h1m3 0h1m1 0h2m1 0h2m4 0h1m-33 1h2m3 0h7m1 0h2m2 0h2m1 0h3m1 0h1m1 0h4m1 0h2m-33 1h1m2 0h3m4 0h1m1 0h3m2 0h2m1 0h1m1 0h4m1 0h1m3 0h1m-28 1h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m5 0h2m2 0h2m2 0h1m-24 1h4m1 0h1m3 0h1m3 0h1m2 0h1m1 0h2m3 0h2m-33 1h5m1 0h2m3 0h1m2 0h1m2 0h1m1 0h1m1 0h9m1 0h1m-24 1h4m2 0h5m1 0h1m2 0h2m3 0h1m1 0h2m-32 1h7m3 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m3 0h2m1 0h1m2 0h2m3 0h2m1 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h1m2 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h2m2 0h1m1 0h1m1 0h1m3 0h6m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h2m2 0h3m1 0h5m-30 1h1m5 0h1m1 0h1m1 0h3m1 0h2m3 0h3m1 0h2m1 0h1m-27 1h7m2 0h1m4 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1"/></svg></div>
+    <div class="qr-frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr-svg" role="img" aria-label="Código QR que lleva a la página de RADAR 60" shape-rendering="crispEdges"><path class="qrline" stroke="#0b0c0e" d="M2 2.5h7m2 0h1m1 0h1m2 0h1m2 0h2m3 0h2m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h3m1 0h1m6 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h6m4 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h4m2 0h3m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m3 0h1m1 0h1m3 0h5m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h1m3 0h2m1 0h1m3 0h2m-22 1h1m2 0h1m1 0h1m1 0h3m1 0h1m3 0h2m1 0h4m1 0h2m1 0h2m1 0h1m-31 1h2m2 0h1m3 0h2m4 0h2m4 0h1m2 0h1m1 0h1m3 0h3m-26 1h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h2m1 0h1m5 0h1m1 0h1m-32 1h2m1 0h3m5 0h2m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1m-32 1h2m1 0h4m1 0h3m1 0h1m2 0h1m1 0h6m1 0h2m1 0h2m-28 1h3m2 0h6m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m-31 1h2m2 0h3m5 0h2m1 0h1m4 0h2m1 0h4m1 0h1m1 0h2m-31 1h5m2 0h1m2 0h2m3 0h1m1 0h4m2 0h3m1 0h1m-23 1h2m1 0h1m2 0h2m1 0h3m3 0h4m1 0h1m1 0h1m2 0h1m-32 1h3m2 0h1m4 0h4m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h3m-32 1h1m3 0h3m2 0h1m1 0h1m2 0h2m2 0h1m1 0h8m1 0h1m-30 1h3m1 0h1m4 0h1m3 0h3m1 0h1m3 0h1m1 0h2m1 0h2m4 0h1m-33 1h2m3 0h7m1 0h2m2 0h2m1 0h3m1 0h1m1 0h4m1 0h2m-33 1h1m2 0h3m4 0h1m1 0h3m2 0h2m1 0h1m1 0h4m1 0h1m3 0h1m-28 1h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m5 0h2m2 0h2m2 0h1m-24 1h4m1 0h1m3 0h1m3 0h1m2 0h1m1 0h2m3 0h2m-33 1h5m1 0h2m3 0h1m2 0h1m2 0h1m1 0h1m1 0h9m1 0h1m-24 1h4m2 0h5m1 0h1m2 0h2m3 0h1m1 0h2m-32 1h7m3 0h1m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m3 0h2m1 0h1m2 0h2m3 0h2m1 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h1m2 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m1 0h2m2 0h1m1 0h1m1 0h1m3 0h6m-32 1h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h2m2 0h3m1 0h5m-30 1h1m5 0h1m1 0h1m1 0h3m1 0h2m3 0h3m1 0h2m1 0h1m-27 1h7m2 0h1m4 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1"/></svg></div>
     <p class="qr-steps">Abrí la cámara del celular, apuntá al código y tocá <b>“+&nbsp;Reportar un micro basural”</b>. Sin cuenta ni instalación.</p>
     <span class="qr-url">brunovega095-hub.github.io/radar60</span>
   </div>
@@ -509,7 +538,7 @@ footer b { color: var(--sand); }
   var API_URL = 'https://script.google.com/macros/s/AKfycbw_MTS5CAdoHcCOPvxvjEULL3MSG5JHvNKFidPZ4VQBSWXhl81EgQv-bUFt7QG217Gy/exec';
   var C = [-24.2311, -64.8669];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COL = { 'Pequeño': '#f2b33d', 'Mediano': '#ff7a2f', 'Grande': '#ff5468' };
+  var COL = { 'Pequeño': '#f2b33d', 'Mediano': '#ff8a1f', 'Grande': '#e3141b' };
   var datos = { reportes: [], comentarios: [] };
   var dias = 0, capa = 'puntos', marcadores = [], ubicacion = null, marcaNueva = null;
 
@@ -547,14 +576,14 @@ footer b { color: var(--sand); }
     var ctr = map.latLngToContainerPoint(C), ox = (mr.left - cr.left + ctr.x) * dpr, oy = (mr.top - cr.top + ctr.y) * dpr;
     var px1k = (map.latLngToContainerPoint([C[0] - 0.009, C[1]]).y - ctr.y) * dpr; // ~1 km
     ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.strokeStyle = 'rgba(155,231,216,0.22)'; ctx.lineWidth = 1 * dpr; ctx.font = (10 * dpr) + 'px IBM Plex Mono, monospace'; ctx.fillStyle = 'rgba(155,231,216,0.55)';
+    ctx.strokeStyle = 'rgba(143,211,240,0.22)'; ctx.lineWidth = 1 * dpr; ctx.font = (10 * dpr) + 'px IBM Plex Mono, monospace'; ctx.fillStyle = 'rgba(143,211,240,0.55)';
     for (var k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(ox, oy, px1k * k, 0, Math.PI * 2); ctx.stroke(); ctx.fillText(k + ' km', ox + 4 * dpr, oy - px1k * k - 4 * dpr); }
     var R = px1k * 3.2;
     if (ctx.createConicGradient && !reduce) {
       var g = ctx.createConicGradient(ang - 0.7, ox, oy);
-      g.addColorStop(0, 'rgba(155,231,216,0)'); g.addColorStop(0.11, 'rgba(155,231,216,0.18)'); g.addColorStop(0.112, 'rgba(155,231,216,0)');
+      g.addColorStop(0, 'rgba(143,211,240,0)'); g.addColorStop(0.11, 'rgba(143,211,240,0.18)'); g.addColorStop(0.112, 'rgba(143,211,240,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.arc(ox, oy, R, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(155,231,216,0.7)'; ctx.lineWidth = 1.5 * dpr; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(ang) * R, oy + Math.sin(ang) * R); ctx.stroke();
+      ctx.strokeStyle = 'rgba(143,211,240,0.7)'; ctx.lineWidth = 1.5 * dpr; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(ang) * R, oy + Math.sin(ang) * R); ctx.stroke();
     }
     // detección
     marcadores.forEach(function (m) {
@@ -658,7 +687,7 @@ footer b { color: var(--sand); }
     var max = 1; Object.keys(cel).forEach(function (k) { max = Math.max(max, cel[k]); });
     Object.keys(cel).forEach(function (k) {
       var p = k.split(':').map(Number), n = cel[k];
-      L.rectangle([[p[0] * s, p[1] * s], [(p[0] + 1) * s, (p[1] + 1) * s]], { stroke: true, color: '#ff7a2f', weight: 1, fillColor: '#ff7a2f', fillOpacity: 0.15 + 0.6 * n / max })
+      L.rectangle([[p[0] * s, p[1] * s], [(p[0] + 1) * s, (p[1] + 1) * s]], { stroke: true, color: '#e3141b', weight: 1, fillColor: '#e3141b', fillOpacity: 0.15 + 0.6 * n / max })
         .bindTooltip(n + (n === 1 ? ' reporte' : ' reportes')).addTo(capaDens);
     });
     var n = vs.length, q = vs.filter(function (r) { return r.quema; }).length;
@@ -826,7 +855,7 @@ footer b { color: var(--sand); }
   function fijar(lat, lng) {
     ubicacion = { lat: lat, lng: lng };
     var pos = $('pos'); if (pos) pos.textContent = lat.toFixed(5) + ', ' + lng.toFixed(5);
-    if (marcaNueva) marcaNueva.setLatLng([lat, lng]); else marcaNueva = L.marker([lat, lng], { icon: icono('#ff7a2f', 'new') }).addTo(map);
+    if (marcaNueva) marcaNueva.setLatLng([lat, lng]); else marcaNueva = L.marker([lat, lng], { icon: icono('#e3141b', 'new') }).addTo(map);
   }
   map.on('click', function (e) { if (modoUbicar && drawer.dataset.open === '1') fijar(e.latlng.lat, e.latlng.lng); });
   $('abrir-reporte').addEventListener('click', abrirReporte);
