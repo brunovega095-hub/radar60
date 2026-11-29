@@ -2,7 +2,7 @@
 // Hojas: "reportes" y "comentarios". Para ocultar una fila, poner FALSE en la columna "visible".
 
 var HOJAS = {
-  reportes: ['id', 'fecha', 'lat', 'lng', 'lugar', 'residuos', 'tamano', 'quema', 'observaciones', 'autor', 'visible'],
+  reportes: ['id', 'fecha', 'lat', 'lng', 'lugar', 'residuos', 'tamano', 'quema', 'observaciones', 'autor', 'visible', 'foto'],
   comentarios: ['id', 'fecha', 'reporte_id', 'autor', 'texto', 'visible']
 };
 var LUGARES = ['Baldío', 'Esquina', 'Banquina', 'Canal', 'Plaza o espacio verde', 'Otro'];
@@ -17,6 +17,8 @@ function hoja_(nombre) {
     h.appendRow(HOJAS[nombre]);
     h.setFrozenRows(1);
   }
+  var enc = HOJAS[nombre];
+  if (h.getLastColumn() < enc.length) h.getRange(1, 1, 1, enc.length).setValues([enc]);
   return h;
 }
 
@@ -38,11 +40,29 @@ function texto_(v, max) {
   return String(v == null ? '' : v).replace(/[<>]/g, '').trim().slice(0, max);
 }
 
+function carpetaFotos_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('CARPETA_FOTOS');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var c = DriveApp.createFolder('RADAR 60 - Fotos');
+  props.setProperty('CARPETA_FOTOS', c.getId());
+  return c;
+}
+
+function guardarFoto_(dataUrl, nombre) {
+  var m = /^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/.exec(String(dataUrl || ''));
+  if (!m || m[1].length > 3500000) return '';
+  var blob = Utilities.newBlob(Utilities.base64Decode(m[1]), 'image/jpeg', nombre + '.jpg');
+  var f = carpetaFotos_().createFile(blob);
+  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return f.getId();
+}
+
 function doGet() {
   var reportes = filas_('reportes').map(function (r) {
     return { id: r.id, fecha: r.fecha, lat: Number(r.lat), lng: Number(r.lng), lugar: r.lugar,
       residuos: String(r.residuos).split('|').filter(String), tamano: r.tamano, quema: r.quema === true || r.quema === 'TRUE',
-      observaciones: r.observaciones, autor: r.autor };
+      observaciones: r.observaciones, autor: r.autor, foto: r.foto || '' };
   });
   var comentarios = filas_('comentarios').map(function (c) {
     return { id: c.id, fecha: c.fecha, reporte_id: c.reporte_id, autor: c.autor, texto: c.texto };
@@ -65,7 +85,8 @@ function doPost(e) {
       var tamano = TAMANOS.indexOf(d.tamano) >= 0 ? d.tamano : TAMANOS[0];
       var h = hoja_('reportes');
       var id = 'R60-' + Utilities.formatDate(ahora, 'America/Argentina/Jujuy', 'yyMMdd') + '-' + ('000' + h.getLastRow()).slice(-3);
-      h.appendRow([id, ahora, lat, lng, lugar, residuos.join('|'), tamano, d.quema === true, texto_(d.observaciones, 300), texto_(d.autor, 40), true]);
+      var foto = d.foto ? guardarFoto_(d.foto, id) : '';
+      h.appendRow([id, ahora, lat, lng, lugar, residuos.join('|'), tamano, d.quema === true, texto_(d.observaciones, 300), texto_(d.autor, 40), true, foto]);
       return json_({ ok: true, id: id });
     }
     if (d.tipo === 'comentario') {
