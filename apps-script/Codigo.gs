@@ -58,6 +58,11 @@ function guardarFoto_(dataUrl, nombre) {
   return f.getId();
 }
 
+// Ejecutar una vez desde el editor para autorizar el acceso a Google Drive.
+function autorizarDrive() {
+  Logger.log('Carpeta de fotos: ' + carpetaFotos_().getUrl());
+}
+
 function doGet() {
   var reportes = filas_('reportes').map(function (r) {
     return { id: r.id, fecha: r.fecha, lat: Number(r.lat), lng: Number(r.lng), lugar: r.lugar,
@@ -85,7 +90,8 @@ function doPost(e) {
       var tamano = TAMANOS.indexOf(d.tamano) >= 0 ? d.tamano : TAMANOS[0];
       var h = hoja_('reportes');
       var id = 'R60-' + Utilities.formatDate(ahora, 'America/Argentina/Jujuy', 'yyMMdd') + '-' + ('000' + h.getLastRow()).slice(-3);
-      var foto = d.foto ? guardarFoto_(d.foto, id) : '';
+      var foto = '';
+      if (d.foto) { try { foto = guardarFoto_(d.foto, id); } catch (errFoto) { foto = ''; } }
       h.appendRow([id, ahora, lat, lng, lugar, residuos.join('|'), tamano, d.quema === true, texto_(d.observaciones, 300), texto_(d.autor, 40), true, foto]);
       return json_({ ok: true, id: id });
     }
