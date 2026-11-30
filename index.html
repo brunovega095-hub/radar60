@@ -295,6 +295,26 @@ footer b { color: var(--sand); }
 @media (max-width: 1240px) { .hud-meta .opt { display: none; } }
 @media (max-width: 1020px) { .dp-l { display: none; } .dp-s { display: inline; } }
 @media (max-width: 420px) { .hud .wrap { gap: 10px; } .logo { font-size: 1.35rem; } .hud-meta { gap: 10px; } }
+.sec-lead { color: var(--muted); max-width: 70ch; margin: -6px 0 22px; }
+.freq .sab { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 7px; font-size: 0.88rem; color: var(--sand); }
+.freq .sab li { padding-left: 16px; position: relative; }
+.freq .sab li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--sweep); }
+.freq .eje .sab li::before { background: var(--signal); }
+.transpo { margin-top: 34px; border: 1px solid var(--line); background: var(--panel); padding: 22px; }
+.transpo-head { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 24px; margin-bottom: 18px; }
+.transpo-head h3 { font-family: var(--f-display); font-size: clamp(1.4rem, 3.2vw, 1.9rem); text-transform: uppercase; margin: 0; flex: 1 1 260px; line-height: 1; }
+.transpo-head .label { flex-basis: 100%; }
+.transpo .toggle { flex-wrap: wrap; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.steps li { position: relative; padding: 16px 22px 16px 16px; border-left: 3px solid var(--line); min-width: 0; }
+.steps li:nth-child(1) { border-left-color: var(--sweep); }
+.steps li:nth-child(2) { border-left-color: var(--green); }
+.steps li:nth-child(3) { border-left-color: var(--sand); }
+.steps li:nth-child(4) { border-left-color: var(--signal); }
+.steps .n { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.steps p { margin: 8px 0 0; font-size: 0.95rem; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 12px; } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -396,11 +416,32 @@ footer b { color: var(--sand); }
       <span class="label">Articulación · 4.º año</span>
       <h2>Una pregunta, cuatro frecuencias</h2>
     </div>
+    <p class="sec-lead">Los cuatro espacios trabajan sobre el mismo dato y cada uno le hace su propia pregunta. Los saberes salen del Diseño Curricular de la Orientación en Informática de Jujuy (Res. N° 11134-E-18, 4.º año).</p>
     <div class="freq">
-      <article class="eje"><span class="q">¿Cómo saberlo?</span><span class="subj">Conectividad · eje</span><p>Red cliente-servidor, seguridad, transmisión inalámbrica y satelital.</p></article>
-      <article><span class="q">¿Dónde?</span><span class="subj">Geografía</span><p>Ambiente, calidad de vida y contrastes territoriales de cada sitio.</p></article>
-      <article><span class="q">¿Por qué?</span><span class="subj">Sociología</span><p>Encuestas y entrevistas para separar el sentido común del dato.</p></article>
-      <article><span class="q">¿Cuánto?</span><span class="subj">Matemática</span><p>Dispersión, desviación estándar y probabilidad de reaparición.</p></article>
+      <article class="eje"><span class="q">¿Cómo viaja?</span><span class="subj">Tecnología de la Conectividad · eje</span><p>Construye la red por donde circulan los datos que analizan los demás.</p>
+        <ul class="sab"><li>Sistemas cliente-servidor para un prototipo de red</li><li>Tipos de redes, dispositivos e interacciones</li><li>Seguridad en computadoras y routers</li><li>Transmisión inalámbrica y satelital (GPS)</li></ul></article>
+      <article><span class="q">¿Dónde?</span><span class="subj">Geografía</span><p>Lee el mapa para explicar por qué el problema se concentra en ciertos lugares.</p>
+        <ul class="sab"><li>Contrastes territoriales y condiciones de vida</li><li>Pobreza, exclusión y segregación</li><li>Ambiente y manejo de los recursos</li><li>Explicaciones multicausales</li></ul></article>
+      <article><span class="q">¿Por qué?</span><span class="subj">Sociología</span><p>Estudia las prácticas que sostienen el problema, sin culpar a personas.</p>
+        <ul class="sab"><li>Conocimiento sociológico vs. sentido común</li><li>Hechos sociales (Durkheim)</li><li>Normas, control social y desviación</li><li>Fragmentación y segregación urbana</li></ul></article>
+      <article><span class="q">¿Cuánto?</span><span class="subj">Matemática</span><p>Convierte las impresiones en números que se pueden comparar.</p>
+        <ul class="sab"><li>Insuficiencia de las medidas de posición</li><li>Varianza y desviación estándar</li><li>Sucesos dependientes y probabilidad</li><li>Modelización con funciones</li></ul></article>
+    </div>
+
+    <div class="transpo" id="transpo">
+      <div class="transpo-head">
+        <span class="label">Transposición didáctica</span>
+        <h3>Del saber del diseño al saber enseñado</h3>
+        <div class="toggle" role="group" aria-label="Elegir espacio curricular">
+          <button type="button" data-t="con" aria-pressed="true">Conectividad</button><button type="button" data-t="geo" aria-pressed="false">Geografía</button><button type="button" data-t="soc" aria-pressed="false">Sociología</button><button type="button" data-t="mat" aria-pressed="false">Matemática</button>
+        </div>
+      </div>
+      <ol class="steps" aria-live="polite">
+        <li><span class="n">01 · Saber del diseño</span><p id="t1"></p></li>
+        <li><span class="n">02 · Recorte para RADAR 60</span><p id="t2"></p></li>
+        <li><span class="n">03 · Situación de aula</span><p id="t3"></p></li>
+        <li><span class="n">04 · Evidencia</span><p id="t4"></p></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -859,6 +900,19 @@ footer b { color: var(--sand); }
   }
   map.on('click', function (e) { if (modoUbicar && drawer.dataset.open === '1') fijar(e.latlng.lat, e.latlng.lng); });
   $('abrir-reporte').addEventListener('click', abrirReporte);
+  // Transposición didáctica: un ejemplo por espacio curricular
+  const TRANSPO = {
+    con: ['Conocimiento y aplicación de sistemas cliente-servidor para construir un prototipo de red.', 'Un servidor, un router y los celulares del curso como clientes.', 'Montar la red y seguir el recorrido de un reporte desde el celular hasta este mapa.', 'Red funcionando y explicación oral de “cómo viaja un dato” en el stand.'],
+    geo: ['Interpretación de los contrastes territoriales y las desigualdades en las condiciones de vida.', 'Comparar los siete sectores de San Pedro de Jujuy relevados por el curso.', 'Superponer el mapa de micro basurales con datos de servicios y recolección de cada barrio.', 'Mapa temático con una explicación multicausal escrita para el Atlas.'],
+    soc: ['Diferenciación entre el conocimiento sociológico y el sentido común; los hechos sociales.', 'El arrojo de residuos como práctica colectiva que se puede estudiar.', 'Encuesta anónima a vecinos y contraste entre lo que se dice y lo que muestran los datos.', 'Informe breve que discute una creencia del barrio con evidencia.'],
+    mat: ['Insuficiencia de las medidas de posición; varianza, desviación estándar y probabilidad.', 'Cantidad y tamaño de sitios por sector; persistencia entre la ronda de agosto y la de octubre.', 'Calcular en planilla y comparar dos sectores con el mismo promedio pero distinta dispersión.', 'Infografía con media, desviación y la probabilidad de que un sitio vuelva a aparecer.']
+  };
+  function verTranspo(k) {
+    TRANSPO[k].forEach(function (t, i) { $('t' + (i + 1)).textContent = t; });
+    document.querySelectorAll('#transpo [data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === k); });
+  }
+  document.querySelectorAll('#transpo [data-t]').forEach(function (b) { b.addEventListener('click', function () { verTranspo(b.dataset.t); }); });
+  verTranspo('con');
   // Código QR: botón, enlace del menú y acceso directo con #qr (útil para proyectar)
   const qrModal = $('qr-modal');
   let qrPrevFocus = null;
